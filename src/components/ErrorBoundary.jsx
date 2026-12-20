@@ -13,20 +13,11 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-green-dark flex items-center justify-center p-4">
-          <div className="max-w-md text-center">
-            <h1 className="text-4xl font-display text-gold mb-4">Algo salió mal</h1>
-            <p className="text-white/60 font-body text-sm mb-6">
-              Ha ocurrido un error inesperado. Por favor, recarga la página.
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-8 py-3 bg-gold text-green-brand font-semibold text-sm uppercase tracking-wider rounded-full hover:bg-gold-dark transition-all"
-            >
-              Recargar página
-            </button>
-          </div>
-        </div>
+        <main className="grid min-h-screen place-content-center justify-items-center gap-5 p-6 text-center">
+          <h1 className="text-4xl">Algo ha fallado</h1>
+          <p>Recarga la página. Si sigue igual, llámanos al <a href="tel:+34977663765" className="font-bold underline">977 663 765</a>.</p>
+          <button type="button" onClick={() => window.location.reload()} className="boton boton-rojo">Recargar</button>
+        </main>
       )
     }
 

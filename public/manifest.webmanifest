@@ -1,0 +1,13 @@
+{
+  "name": "Express Kebab",
+  "short_name": "Express Kebab",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF6E3",
+  "theme_color": "#0E2615",
+  "icons": [
+    { "src": "/icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

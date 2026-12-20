@@ -1,71 +1,60 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import { OpenStatusProvider } from './context/OpenStatusContext'
-import FloatingPillNav from './components/FloatingPillNav'
-import Hero from './components/Hero'
-import Menu from './components/Menu'
-import Reviews from './components/Reviews'
-import LocationMap from './components/LocationMap'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import NotFound from './pages/NotFound'
-import ScrollToTop from './components/ScrollToTop'
-import MobileStickyBar from './components/MobileStickyBar'
-import FloatingWhatsApp from './components/FloatingWhatsApp'
+import { ProveedorCarrito } from './lib/carrito'
+import Cabecera, { BarraPedido } from './components/Cabecera'
+import Portada from './components/Portada'
+import Martes from './components/Martes'
+import Carta from './components/Carta'
+import Opiniones from './components/Opiniones'
+import Donde from './components/Donde'
+import Pie from './components/Pie'
+import FichaPlato from './components/FichaPlato'
+import Pedido from './components/Pedido'
 import ErrorBoundary from './components/ErrorBoundary'
-import SmoothScroll from './components/SmoothScroll'
+import ScrollToTop from './components/ScrollToTop'
 
 const AvisoLegal = lazy(() => import('./pages/AvisoLegal'))
 const Privacidad = lazy(() => import('./pages/Privacidad'))
 const Cookies = lazy(() => import('./pages/Cookies'))
 const Terminos = lazy(() => import('./pages/Terminos'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
-function Home() {
+function Inicio() {
   return (
     <>
-      <FloatingPillNav />
-      <main id="main-content" className="pb-16 lg:pb-0">
-        <Hero />
-        <Menu />
-        <Reviews />
-        <LocationMap />
-        <Contact />
+      <a href="#carta" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-sol focus:p-3 focus:font-bold">Ir a la carta</a>
+      <Cabecera />
+      <main>
+        <Portada />
+        <Martes />
+        <Carta />
+        <Opiniones />
+        <Donde />
       </main>
-      <Footer />
-      <MobileStickyBar />
-      <FloatingWhatsApp />
+      <Pie />
+      <BarraPedido />
+      <Pedido />
+      <FichaPlato />
     </>
   )
 }
 
-const loadingFallback = (
-  <div className="min-h-screen bg-charcoal flex items-center justify-center">
-    <div className="w-8 h-8 border-2 border-paprika border-t-transparent rounded-full animate-spin" />
-  </div>
-)
-
-function App() {
+export default function App() {
   return (
     <ErrorBoundary>
-      <OpenStatusProvider>
-        <SmoothScroll>
-          <div className="min-h-screen bg-charcoal text-cream font-body overflow-x-hidden">
-            <ScrollToTop />
-            <Suspense fallback={loadingFallback}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/aviso-legal" element={<AvisoLegal />} />
-                <Route path="/privacidad" element={<Privacidad />} />
-                <Route path="/cookies" element={<Cookies />} />
-                <Route path="/terminos" element={<Terminos />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </div>
-        </SmoothScroll>
-      </OpenStatusProvider>
+      <ProveedorCarrito>
+        <ScrollToTop />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Routes>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/aviso-legal" element={<AvisoLegal />} />
+            <Route path="/privacidad" element={<Privacidad />} />
+            <Route path="/cookies" element={<Cookies />} />
+            <Route path="/terminos" element={<Terminos />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </ProveedorCarrito>
     </ErrorBoundary>
   )
 }
-
-export default App
