@@ -36,4 +36,7 @@ export const horario = [
   { abre: '12:00', cierra: '00:00' },
 ]
 
+/* Lo cambia el panel: 'AAAA-MM-DD', último día cerrado, o vacío. */
+export const cierre = { hasta: '' }
+
 export const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']

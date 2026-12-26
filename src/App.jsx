@@ -1,9 +1,11 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Outlet, Routes, Route } from 'react-router-dom'
 import { ProveedorCarrito } from './lib/carrito'
 import Cabecera, { BarraPedido } from './components/Cabecera'
 import Portada from './components/Portada'
-import Martes from './components/Martes'
+import Ofertas from './components/Ofertas'
+import AsiSePide from './components/AsiSePide'
+import Destacados from './components/Destacados'
 import Carta from './components/Carta'
 import Opiniones from './components/Opiniones'
 import Donde from './components/Donde'
@@ -17,20 +19,15 @@ const AvisoLegal = lazy(() => import('./pages/AvisoLegal'))
 const Privacidad = lazy(() => import('./pages/Privacidad'))
 const Cookies = lazy(() => import('./pages/Cookies'))
 const Terminos = lazy(() => import('./pages/Terminos'))
+const Panel = lazy(() => import('./pages/Panel'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
-function Inicio() {
+function Tienda() {
   return (
     <>
-      <a href="#carta" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-sol focus:p-3 focus:font-bold">Ir a la carta</a>
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-sol focus:p-3 focus:font-bold">Ir al contenido</a>
       <Cabecera />
-      <main>
-        <Portada />
-        <Martes />
-        <Carta />
-        <Opiniones />
-        <Donde />
-      </main>
+      <main id="contenido"><Outlet /></main>
       <Pie />
       <BarraPedido />
       <Pedido />
@@ -39,6 +36,17 @@ function Inicio() {
   )
 }
 
+const Inicio = () => (
+  <>
+    <Portada />
+    <Ofertas />
+    <Destacados />
+    <AsiSePide />
+    <Opiniones />
+    <Donde />
+  </>
+)
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -46,7 +54,11 @@ export default function App() {
         <ScrollToTop />
         <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
-            <Route path="/" element={<Inicio />} />
+            <Route element={<Tienda />}>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/carta" element={<Carta />} />
+            </Route>
+            <Route path="/panel" element={<Panel />} />
             <Route path="/aviso-legal" element={<AvisoLegal />} />
             <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/cookies" element={<Cookies />} />

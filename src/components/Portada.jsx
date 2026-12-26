@@ -1,116 +1,52 @@
-import { useEffect, useRef, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { plato } from '../data/menuData'
+import { dias, local } from '../data/restaurantData'
 import { useCarrito } from '../lib/carrito'
-import { precioBase } from '../lib/pedido'
-import { Precio } from './Piezas'
+import { ahoraLocal, aHora, nombreDia } from '../lib/horario'
+import { euros } from '../lib/pedido'
 
-const colores = {
-  sol: { fondo: '#FCC917', palabra: '#CF2F1A', texto: '#14301C', boton: 'boton-rojo' },
-  brasa: { fondo: '#CF2F1A', palabra: '#FCC917', texto: '#FFF6E3', boton: 'bg-sol text-tinta hover:bg-white' },
-  hoja: { fondo: '#1A4824', palabra: '#FFF6E3', texto: '#FFF6E3', boton: 'bg-sol text-tinta hover:bg-white' },
-}
-
-/* k: tamaño de la palabra para que ocupe el ancho de la pantalla */
-const laminas = [
-  { foto: 'kebab', palabra: 'Kebab', k: 23.5, color: 'sol', id: 'kebab-completo' },
-  { foto: 'durum', palabra: 'Durum', k: 21.5, color: 'brasa', id: 'durum-completo' },
-  { foto: 'pizza', palabra: 'Pizza', k: 26, color: 'hoja', id: 'pizza-mixta', nombre: 'Pizzas', desc: 'Doce para elegir, con los ingredientes extra que quieras', href: '#pizzas' },
-  { foto: 'taco', palabra: 'Taco', k: 29, color: 'sol', id: 'taco' },
-  { foto: 'doner-box', palabra: 'Doner', k: 22, color: 'brasa', id: 'doner-box' },
-  { foto: 'burger', palabra: 'Burger', k: 18.5, color: 'hoja', id: 'burger-pollo' },
+/* Lo que dice el cocinero. La primera frase depende del día y la hora; al tocarlo va cambiando. */
+const frases = [
+  '¿Pollo, ternera o mixto?',
+  'Las pizzas van por número. La 12 es la de la casa.',
+  'Prueba el durum gratinado, con el queso bien tostado.',
+  '¿Lo quieres en menú? Va con patatas y bebida.',
 ]
 
-function Lamina({ l, entra, primera }) {
-  const c = colores[l.color]
-  return (
-    <div className={`lamina ${entra ? 'entra' : ''}`} style={{ background: c.fondo, '--k': l.k }} aria-hidden="true">
-      <span className="palabra font-rotulo" style={{ color: c.palabra }}>{l.palabra}</span>
-      <div className="producto isolate">
-        <img src={`/portada/${l.foto}.webp`} srcSet={`/portada/${l.foto}-m.webp 560w, /portada/${l.foto}.webp 1000w`} sizes="(min-width: 1024px) 46vw, 88vw" alt="" fetchPriority={primera ? 'high' : 'auto'} />
-      </div>
-    </div>
-  )
+function saludo(estado) {
+  if (!estado) return 'Ahora está cerrado.'
+  if (!estado.abierto) return `Ahora está cerrado. Abrimos ${nombreDia(estado)} a las ${aHora(estado.abre)}.`
+  const { oferta } = plato('kebab-completo')
+  if (oferta?.dia === ahoraLocal().dia) return `¡Hoy es ${dias[oferta.dia]}! Kebab completo a ${euros(oferta.precio * 100)}.`
+  return '¡Hola! ¿Qué te pongo?'
 }
 
+/** La fachada de verdad, con su rótulo encendido, y el cocinero en la puerta. */
 export default function Portada() {
-  const { setFicha, ficha, abierto, estado } = useCarrito()
-  const [{ i, antes }, setVista] = useState({ i: 0, antes: null })
-  const [auto, setAuto] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [visible, setVisible] = useState(true)
-  const caja = useRef(null)
-  const toque = useRef(null)
-  const quieta = !auto || !visible || !!ficha || abierto
-
-  const ir = (n) => setVista((v) => (n === v.i ? v : { i: (n + laminas.length) % laminas.length, antes: v.i }))
-  const elegir = (n) => { setAuto(false); ir(n) }
-
-  useEffect(() => {
-    const o = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 })
-    o.observe(caja.current)
-    return () => o.disconnect()
-  }, [])
-  useEffect(() => {
-    if (quieta) return
-    const t = setTimeout(() => {
-      const n = (i + 1) % laminas.length
-      // no se cambia de plato hasta que su foto está lista
-      const im = new Image()
-      im.sizes = '(min-width: 1024px) 46vw, 88vw'
-      im.srcset = `/portada/${laminas[n].foto}-m.webp 560w, /portada/${laminas[n].foto}.webp 1000w`
-      im.decode().catch(() => {}).then(() => !document.hidden && setVista((v) => (v.i === i ? { i: n, antes: i } : v)))
-    }, 5000)
-    return () => clearTimeout(t)
-  }, [i, quieta])
-
-  const l = laminas[i]
-  const c = colores[l.color]
-  const p = plato(l.id)
+  const { estado } = useCarrito()
+  const [n, setN] = useState(0)
+  const dice = n === 0 ? saludo(estado) : frases[(n - 1) % frases.length]
   return (
-    <section
-      id="inicio"
-      ref={caja}
-      aria-label="Express Kebab"
-      className="relative -mt-16 h-[max(40rem,100svh)] touch-pan-y overflow-hidden transition-colors duration-700"
-      style={{ color: c.texto }}
-      onPointerDown={(e) => { toque.current = e.clientX }}
-      onPointerUp={(e) => {
-        const d = e.clientX - (toque.current ?? e.clientX)
-        toque.current = null
-        if (Math.abs(d) > 50) elegir(i + (d < 0 ? 1 : -1))
-      }}
-      onDragStart={(e) => e.preventDefault()}
-    >
-      {antes !== null && <Lamina key={`a${antes}`} l={laminas[antes]} />}
-      <Lamina key={i} l={l} entra={antes !== null} primera={antes === null} />
-
-      <div className="caja pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-4 pb-5 *:pointer-events-auto lg:flex-row lg:items-end lg:justify-between lg:pb-10">
-        <div className="lg:w-80">
-          <h1 className="text-[1.35rem] lg:text-3xl">Kebab, tacos y pizza recién hechos en Santa Oliva</h1>
-          <div key={i} className="cambia mt-3 flex items-end justify-between gap-4 lg:mt-6 lg:block">
-            <div>
-              <p className="text-lg font-bold">{l.nombre ?? p.nombre}</p>
-              <p className="hidden lg:block">{l.desc ?? p.desc}</p>
-            </div>
-            <Precio centimos={precioBase(p, estado?.dia)} className="text-4xl lg:mt-3 lg:text-6xl" />
-          </div>
-          <div className="mt-3 flex gap-2.5 lg:mt-5">
-            {l.href ? (
-              <a href={l.href} className={`boton flex-1 ${c.boton}`}>Elegir pizza</a>
-            ) : (
-              <button type="button" onClick={() => setFicha({ id: l.id })} className={`boton flex-1 ${c.boton}`}>Añadir al pedido</button>
-            )}
-            <a href="#carta" className="boton boton-borde">Ver carta</a>
+    <section id="inicio" aria-label="Express Kebab" className="portada relative isolate overflow-hidden bg-noche text-papel">
+      <picture>
+        <source media="(max-width: 1023px)" srcSet="/fachada-m.webp" />
+        <img src="/fachada.webp" alt="La entrada de Express Kebab, con el rótulo verde encendido encima de la puerta" width="1536" height="944" fetchPriority="high" className="fachada" />
+      </picture>
+      <div className="caja portada-dentro">
+        <div className="relative z-10 pb-9 text-center lg:pb-14 lg:text-left">
+          <h1 className="text-[2.1rem] sm:text-5xl lg:text-[4.25rem]">Kebab, tacos y pizza en Santa Oliva</h1>
+          <div className="mt-6 flex justify-center gap-3 lg:mt-8 lg:justify-start">
+            <Link to="/carta" className="boton boton-sol sm:px-9">Haz tu encargo</Link>
+            <a href={`tel:${local.telefonoEnlace}`} className="boton boton-borde">{local.telefono}</a>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-1 lg:justify-end lg:gap-2">
-          {laminas.map((x, n) => (
-            <button key={x.foto} type="button" onClick={() => elegir(n)} aria-label={`Ver ${x.palabra}`} aria-current={n === i} className={`size-12 rounded-full p-1.5 transition-colors lg:size-16 lg:p-2 ${n === i ? 'bg-papel' : 'bg-black/15 hover:bg-black/30'}`}>
-              <img src={`/portada/${x.foto}-m.webp`} alt="" loading="lazy" className="size-full object-contain" />
-            </button>
-          ))}
-          <button type="button" onClick={() => setAuto(!auto)} aria-label={auto ? 'Parar el pase de platos' : 'Pasar los platos solos'} className="grid size-11 place-items-center rounded-full hover:bg-black/15">
-            {auto ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
+        <div className="cocinero-caja">
+          <p key={n} role="status" className="cambia bocadillo relative z-10 mx-auto mb-2 w-fit max-w-[17rem] px-4 py-2.5 text-center text-[.95rem] font-bold leading-snug lg:mb-3 lg:max-w-[24rem] lg:px-5 lg:py-3 lg:text-lg" style={{ '--pico': '58%' }}>{dice}</p>
+          <button type="button" onClick={() => setN(n + 1)} aria-label="Que el cocinero diga otra cosa" className="mx-auto block w-44 sm:w-64 lg:w-full">
+            <span key={n} className={`block ${n ? 'bote' : ''}`}>
+              <img src="/chef.svg" alt="" width="1234" height="1341" fetchPriority="high" className="cocinero h-auto w-full drop-shadow-2xl" />
+            </span>
           </button>
         </div>
       </div>

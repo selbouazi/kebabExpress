@@ -36,13 +36,12 @@ const ficha = {
         '@type': 'MenuItem',
         name: p.nombre,
         ...(p.desc && { description: p.desc }),
-        offers: { '@type': 'Offer', price: p.precio.toFixed(2), priceCurrency: 'EUR' },
       })),
     })),
   },
 }
 
-const paginas = ['/', '/aviso-legal', '/privacidad', '/cookies', '/terminos']
+const paginas = ['/', '/carta', '/aviso-legal', '/privacidad', '/cookies', '/terminos']
 
 /** Rellena al compilar lo que leen Google y WhatsApp, a partir de los mismos datos que la web. */
 export default function seo() {
@@ -54,7 +53,7 @@ export default function seo() {
         const meta = (k, v, a = 'property') => ({ tag: 'meta', attrs: { [a]: k, content: v }, injectTo: 'head' })
         const titulo = html.match(/<title>(.*?)<\/title>/)[1]
         const desc = html.match(/name="description" content="(.*?)"/)[1]
-        const letras = Object.keys(bundle ?? {}).filter((f) => /(bevan|barlow-latin-500).*woff2$/.test(f))
+        const letras = Object.keys(bundle ?? {}).filter((f) => /(bevan|anton|figtree-latin-500).*woff2$/.test(f))
         return [
           ...letras.map((f) => ({
             tag: 'link',
@@ -77,7 +76,7 @@ export default function seo() {
     },
     generateBundle() {
       const poner = (fileName, source) => this.emitFile({ type: 'asset', fileName, source })
-      poner('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}/sitemap.xml\n`)
+      poner('robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel\n\nSitemap: ${SITIO}/sitemap.xml\n`)
       poner(
         'sitemap.xml',
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas

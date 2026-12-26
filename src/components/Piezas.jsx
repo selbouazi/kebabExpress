@@ -1,29 +1,29 @@
 import { useEffect, useRef } from 'react'
 import { Minus, Plus, X } from 'lucide-react'
 
-/** Precio como en el rótulo del local: los euros grandes y los céntimos arriba. */
+/** Precio como en el folleto: 8'00€, los euros grandes y los céntimos pequeños. */
 export function Precio({ centimos, className = '' }) {
   const [e, c] = (centimos / 100).toFixed(2).split('.')
   return (
-    <span className={`font-rotulo inline-flex items-start leading-none whitespace-nowrap ${className}`}>
-      {e}
-      <span className="text-[.58em] leading-none mt-[.08em] ml-[.08em]">,{c}&nbsp;€</span>
+    <span className={`font-precio inline-flex items-end leading-none whitespace-nowrap ${className}`}>
+      <span className="sr-only">{e},{c} €</span>
+      <span aria-hidden="true">{e}’</span>
+      <span aria-hidden="true" className="text-[.66em] leading-[1.12]">{c}€</span>
     </span>
   )
 }
 
-export function Foto({ foto, alt = '', sizes, className = '', ...resto }) {
+/** La foto del plato recortada, sin fondo. */
+export function Comida({ foto, alt = '', sizes, className = '', ...resto }) {
   return (
     <img
-      src={`/menu/${foto}.webp`}
-      srcSet={`/menu/400/${foto}.webp 400w, /menu/${foto}.webp 800w`}
+      src={`/recorte/${foto}.webp`}
+      srcSet={`/recorte/400/${foto}.webp 380w, /recorte/${foto}.webp 700w`}
       sizes={sizes}
       alt={alt}
-      width="800"
-      height="600"
       loading="lazy"
       decoding="async"
-      className={`bg-hoja object-cover ${className}`}
+      className={`comida object-contain ${className}`}
       {...resto}
     />
   )

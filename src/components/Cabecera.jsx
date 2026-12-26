@@ -1,31 +1,34 @@
 import { ShoppingBag } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useCarrito } from '../lib/carrito'
 import { textoEstado } from '../lib/horario'
 import { euros } from '../lib/pedido'
 
-const enlaces = [['#carta', 'Carta'], ['#opiniones', 'Opiniones'], ['#donde', 'Dónde estamos']]
+const enlaces = [['/carta', 'La carta'], ['/#opiniones', 'Opiniones'], ['/#donde', 'Dónde estamos']]
 
 export function Estado({ className = '' }) {
   const { estado } = useCarrito()
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold ${className}`}>
-      <span className={`size-2.5 rounded-full ${estado?.abierto ? 'bg-[#4FC46B]' : 'bg-sol'}`} aria-hidden="true" />
+    <span className={`inline-flex items-center gap-2 font-bold ${className}`}>
+      <span className={`size-2.5 shrink-0 rounded-full ${estado?.abierto ? 'bg-[#4FC46B]' : 'bg-sol'}`} aria-hidden="true" />
       {textoEstado(estado)}
     </span>
   )
 }
 
 export default function Cabecera() {
-  const { unidades, total, setAbierto } = useCarrito()
+  const { ajustes, unidades, total, setAbierto } = useCarrito()
   return (
+    <>
+    {ajustes.aviso && <p className="bg-brasa px-5 py-2 text-center font-bold text-white">{ajustes.aviso}</p>}
     <header className="sticky top-0 z-30 h-16 bg-noche text-papel">
       <div className="caja flex h-full items-center gap-4">
-        <a href="#inicio" className="shrink-0" aria-label="Express Kebab, ir al principio">
-          <img src="/logo.webp" alt="" width="288" height="303" className="h-14 w-auto" />
-        </a>
-        <nav aria-label="Secciones" className="ml-4 hidden gap-1 lg:flex">
+        <Link to="/" aria-label="Express Kebab, ir al inicio" className="shrink-0">
+          <img src="/rotulo.svg" alt="" width="1600" height="693" className="h-12 w-auto max-w-none" />
+        </Link>
+        <nav aria-label="Secciones" className="hidden gap-1 lg:flex">
           {enlaces.map(([href, t]) => (
-            <a key={href} href={href} className="flex min-h-11 items-center rounded-full px-4 font-semibold transition-colors hover:bg-hoja">{t}</a>
+            <Link key={href} to={href} className="flex min-h-11 items-center px-3 font-bold hover:text-sol">{t}</Link>
           ))}
         </nav>
         <Estado className="ml-auto text-sm sm:text-base" />
@@ -35,6 +38,7 @@ export default function Cabecera() {
         </button>
       </div>
     </header>
+    </>
   )
 }
 
@@ -46,7 +50,7 @@ export function BarraPedido() {
       <p role="status" className="sr-only">{aviso.texto}</p>
       {unidades > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-30 p-3 lg:inset-x-auto lg:bottom-3 lg:right-3">
-          <button key={aviso.n} type="button" onClick={() => setAbierto(true)} className="boton boton-rojo salta w-full justify-between gap-6 shadow-xl">
+          <button key={aviso.n} type="button" onClick={() => setAbierto(true)} className="boton boton-rojo salta w-full justify-between gap-6">
             <span>Ver pedido ({unidades})</span>
             <span className="tabular-nums">{euros(total)}</span>
           </button>

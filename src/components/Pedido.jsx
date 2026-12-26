@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
-import { Copy, Phone, ShoppingBag } from 'lucide-react'
+import { Copy, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { plato } from '../data/menuData'
 import { dias, local, plataformas, reparto } from '../data/restaurantData'
 import { useCarrito } from '../lib/carrito'
 import { aHora, horasRecogida, nombreDia } from '../lib/horario'
 import { detalle, enlaceWhatsApp, euros, necesitaElegir, precioBase, precioUnidad, textoPedido } from '../lib/pedido'
-import { Cantidad, Cerrar, Foto, IconoWhatsApp, Ventana } from './Piezas'
+import { Cantidad, Cerrar, Comida, IconoWhatsApp, Ventana } from './Piezas'
 
 const sugerencias = ['refresco', 'patatas-fritas', 'bote-salsa', 'nuggets']
 
@@ -13,14 +14,14 @@ function Vacio({ cerrar }) {
   const { ultimo, repetir } = useCarrito()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 p-8 text-center">
-      <ShoppingBag size={44} strokeWidth={1.5} aria-hidden="true" />
-      <p className="text-lg">Todavía no has elegido nada.</p>
-      <a href="/#carta" onClick={cerrar} className="boton boton-rojo">Ver la carta</a>
+      <img src="/chef.svg" alt="" width="1234" height="1341" className="w-52" />
+      <p className="text-lg">Aún no me has pedido nada. ¿Qué te pongo?</p>
+      <Link to="/carta" onClick={cerrar} className="boton boton-rojo">Ver la carta</Link>
       {ultimo.length > 0 && (
         <div className="mt-4 w-full rounded-2xl bg-arena p-5 text-left">
           <p className="font-bold">Tu último pedido</p>
           <p className="mt-1">{ultimo.map((l) => `${l.cantidad} x ${plato(l.id).nombre}`).join(', ')}</p>
-          <button type="button" onClick={repetir} className="boton boton-tinta mt-4 w-full">Repetirlo</button>
+          <button type="button" onClick={repetir} className="boton boton-sol mt-4 w-full">Repetirlo</button>
         </div>
       )}
     </div>
@@ -39,7 +40,7 @@ function Enviado({ texto, enlace, terminar }) {
   }
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto p-6 text-center">
-      <img src="/mascota.webp" alt="" width="300" height="223" className="w-56" />
+      <img src="/chef.svg" alt="" width="1234" height="1341" className="w-44" />
       <div>
         <h3 className="text-2xl">Falta que le des a enviar</h3>
         <p className="mt-2">
@@ -70,9 +71,9 @@ function Linea({ linea, indice }) {
   return (
     <li className="flex gap-3.5 py-4">
       {p.foto ? (
-        <Foto foto={p.foto} sizes="80px" className="size-20 shrink-0 rounded-xl" />
+        <Comida foto={p.foto} sizes="80px" className="size-20 shrink-0" />
       ) : (
-        <span className="size-20 shrink-0 rounded-xl bg-hoja" aria-hidden="true" />
+        <span className="size-20 shrink-0 rounded-2xl bg-hoja" aria-hidden="true" />
       )}
       <div className="min-w-0 flex-1">
         <div className="flex justify-between gap-3">
@@ -107,7 +108,7 @@ function Sugerencias() {
             <button
               type="button"
               onClick={() => (necesitaElegir(p) ? setFicha({ id: p.id }) : anadir({ id: p.id, sel: {}, nota: '', cantidad: 1 }))}
-              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-arena px-4 text-left font-semibold transition-colors hover:bg-sol"
+              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl bg-arena px-4 text-left font-semibold transition-colors hover:bg-sol"
             >
               {p.nombre}
               <span className="tabular-nums">+{euros(precioBase(p, estado?.dia))}</span>
@@ -223,6 +224,7 @@ export default function Pedido() {
   }
   return (
     <Ventana abierta={abierto} cerrar={cerrar} titulo="Tu pedido" tipo="ventana-pedido">
+      <div className="mantel cinta shrink-0" aria-hidden="true" />
       <div className="flex items-center justify-between border-b-2 border-tinta/10 py-2.5 pl-5 pr-3">
         <h2 className="text-2xl">Tu pedido</h2>
         <Cerrar onClick={cerrar} className="hover:bg-arena" />

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { aplicarAjustes } from './ajustes'
 import { estadoLocal } from './horario'
 import { claveLinea, codigoPedido, cuantos, limpiar, totalPedido } from './pedido'
 
@@ -21,22 +22,27 @@ const guardar = (clave, valor) => {
   }
 }
 
-function useEstado() {
+/* Lo último que puso el dueño, para no enseñar ni un momento los precios viejos. */
+aplicarAjustes(leer('ek-ajustes', {}))
+
+function useEstado(ajustes) {
   const [estado, setEstado] = useState(() => estadoLocal())
   useEffect(() => {
     const mirar = () => setEstado(estadoLocal())
+    mirar()
     const t = setInterval(mirar, 30000)
     document.addEventListener('visibilitychange', mirar)
     return () => {
       clearInterval(t)
       document.removeEventListener('visibilitychange', mirar)
     }
-  }, [])
+  }, [ajustes])
   return estado
 }
 
 export function ProveedorCarrito({ children }) {
-  const estado = useEstado()
+  const [ajustes, setAjustes] = useState(() => leer('ek-ajustes', {}))
+  const estado = useEstado(ajustes)
   const [lineas, setLineas] = useState(() => limpiar(leer('ek-carrito', [])))
   const [ultimo, setUltimo] = useState(() => limpiar(leer('ek-ultimo', [])))
   const [nombre, setNombre] = useState(() => String(leer('ek-nombre', '')))
@@ -48,6 +54,21 @@ export function ProveedorCarrito({ children }) {
   useEffect(() => guardar('ek-carrito', lineas), [lineas])
   useEffect(() => guardar('ek-ultimo', ultimo), [ultimo])
   useEffect(() => guardar('ek-nombre', nombre), [nombre])
+
+  /** Cambia precios, agotados y horario en toda la web; lo agotado sale del pedido. */
+  const ponerAjustes = useCallback((crudo) => {
+    const a = aplicarAjustes(crudo)
+    guardar('ek-ajustes', a)
+    setAjustes(a)
+    setLineas(limpiar)
+  }, [])
+  useEffect(() => {
+    if (location.pathname === '/panel') return
+    fetch('/api/ajustes')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((a) => a && ponerAjustes(a))
+      .catch(() => { /* sin conexión: se queda lo último */ })
+  }, [ponerAjustes])
 
   const anadir = useCallback((linea, indice = null) => {
     setLineas((antes) => {
@@ -83,14 +104,14 @@ export function ProveedorCarrito({ children }) {
 
   const valor = useMemo(
     () => ({
-      estado, lineas, ultimo, nombre, setNombre, codigo, ficha, setFicha, abierto, setAbierto, aviso, avisar,
+      ajustes, ponerAjustes, estado, lineas, ultimo, nombre, setNombre, codigo, ficha, setFicha, abierto, setAbierto, aviso, avisar,
       anadir, cambiarCantidad, terminar,
       repetir: () => setLineas(ultimo),
       vaciar: () => setLineas([]),
       total: totalPedido(lineas, estado?.dia),
       unidades: cuantos(lineas),
     }),
-    [estado, lineas, ultimo, nombre, codigo, ficha, abierto, aviso, avisar, anadir, cambiarCantidad, terminar]
+    [ajustes, ponerAjustes, estado, lineas, ultimo, nombre, codigo, ficha, abierto, aviso, avisar, anadir, cambiarCantidad, terminar]
   )
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
 }

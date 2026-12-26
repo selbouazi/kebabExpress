@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { grupos, plato } from '../data/menuData'
+import { dias } from '../data/restaurantData'
 import { useCarrito } from '../lib/carrito'
 import { euros, faltaElegir, precioBase, precioUnidad } from '../lib/pedido'
-import { Cantidad, Cerrar, Foto, Precio, Ventana } from './Piezas'
+import { Cantidad, Cerrar, Comida, Precio, Ventana } from './Piezas'
 
 const signo = (opcion) => (opcion.precio ? `+${euros(opcion.precio * 100)}` : '')
 
@@ -86,9 +87,11 @@ function Contenido({ inicio, cerrar }) {
   return (
     <form onSubmit={enviar} noValidate className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[1fr_1.1fr]">
       <div ref={cuerpo} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:contents">
-        <div className="relative lg:h-full lg:bg-hoja">
-          <Foto foto={p.foto} alt="" loading="eager" sizes="(min-width: 1024px) 460px, 100vw" className="aspect-[4/3] w-full lg:h-full lg:aspect-auto" />
-          <Cerrar onClick={cerrar} className="absolute right-3 top-3 bg-papel text-tinta shadow-lg hover:bg-white lg:hidden" />
+        <div className="relative overflow-hidden bg-hoja px-5 lg:h-full">
+          <div className="sol grid h-64 place-items-center [--sol:15rem] sm:h-72 lg:h-full lg:[--sol:24rem]">
+            <Comida key={p.foto} foto={p.foto} loading="eager" sizes="(min-width: 1024px) 460px, 92vw" className="cambia h-56 w-full drop-shadow-2xl sm:h-64 lg:h-auto lg:w-[108%] lg:max-w-none" />
+          </div>
+          <Cerrar onClick={cerrar} className="absolute right-3 top-3 z-10 bg-papel text-tinta lg:hidden" />
         </div>
         <div className="relative flex min-h-0 flex-col gap-6 p-5 sm:p-7 lg:overflow-y-auto lg:overscroll-contain lg:pb-28">
           <Cerrar onClick={cerrar} className="absolute right-4 top-4 hidden hover:bg-arena lg:grid" />
@@ -96,8 +99,8 @@ function Contenido({ inicio, cerrar }) {
             <h2 className="text-3xl">{p.nombre}</h2>
             {p.desc && <p className="mt-1.5 text-tinta/80">{p.desc}</p>}
             <p className="mt-3 flex items-center gap-3">
-              <Precio centimos={precioBase(p, dia)} className="text-3xl text-brasa" />
-              {oferta && <span className="text-tinta/70"><s>{euros(p.precio * 100)}</s> Oferta del martes</span>}
+              <Precio centimos={precioBase(p, dia)} className="text-4xl text-brasa" />
+              {oferta && <span className="text-tinta/70"><s>{euros(p.precio * 100)}</s> Oferta del {dias[p.oferta.dia]}</span>}
             </p>
           </div>
 

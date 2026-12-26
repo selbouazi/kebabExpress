@@ -1,4 +1,4 @@
-import { horario, dias } from '../data/restaurantData.js'
+import { cierre, dias, horario } from '../data/restaurantData.js'
 
 const enMinutos = (hora) => {
   const [h, m] = hora.split(':').map(Number)
@@ -16,6 +16,9 @@ export function ahoraLocal(fecha = new Date()) {
     new Intl.DateTimeFormat('en-US', {
       timeZone: 'Europe/Madrid',
       weekday: 'short',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
       hourCycle: 'h23',
@@ -26,13 +29,16 @@ export function ahoraLocal(fecha = new Date()) {
   return {
     dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday),
     min: Number(p.hour) * 60 + Number(p.minute),
+    fecha: `${p.year}-${p.month}-${p.day}`,
   }
 }
 
+const masDias = (fecha, n) => new Date(Date.parse(fecha) + n * 864e5).toISOString().slice(0, 10)
+
 /** Turno de un día, en minutos desde las 00:00 de ese día. El cierre puede pasar de 1440. */
-function turno(dia) {
+function turno(dia, fecha) {
   const h = horario[dia]
-  if (!h) return null
+  if (!h || fecha <= cierre.hasta) return null
   const abre = enMinutos(h.abre)
   let cierra = enMinutos(h.cierra)
   if (cierra <= abre) cierra += 1440
@@ -44,27 +50,31 @@ function turno(dia) {
  * abierto, y el turno en el que se puede recoger: `dia` (0-6), `enDias` (0 = hoy), `desde` y `cierra`.
  */
 export function estadoLocal(fecha) {
-  const { dia, min } = ahoraLocal(fecha)
+  const { dia, min, fecha: esteDia } = ahoraLocal(fecha)
   const ayer = (dia + 6) % 7
-  const tAyer = turno(ayer)
+  const tAyer = turno(ayer, masDias(esteDia, -1))
   if (tAyer && min + 1440 < tAyer.cierra) {
     return { abierto: true, dia: ayer, enDias: 0, ahora: min + 1440, ...tAyer }
   }
-  const hoy = turno(dia)
+  const hoy = turno(dia, esteDia)
   if (hoy && min >= hoy.abre && min < hoy.cierra) {
     return { abierto: true, dia, enDias: 0, ahora: min, ...hoy }
   }
   if (hoy && min < hoy.abre) return { abierto: false, dia, enDias: 0, ahora: null, ...hoy }
-  for (let k = 1; k <= 7; k++) {
+  for (let k = 1; k <= 370; k++) {
     const d = (dia + k) % 7
-    const t = turno(d)
-    if (t) return { abierto: false, dia: d, enDias: k, ahora: null, ...t }
+    const f = masDias(esteDia, k)
+    const t = turno(d, f)
+    if (t) return { abierto: false, dia: d, enDias: k, fecha: f, ahora: null, ...t }
   }
   return null
 }
 
+const diaDelMes = (f) =>
+  `el ${new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(f))}`
+
 export const nombreDia = (estado) =>
-  estado.enDias === 0 ? 'hoy' : estado.enDias === 1 ? 'mañana' : `el ${dias[estado.dia]}`
+  estado.enDias === 0 ? 'hoy' : estado.enDias === 1 ? 'mañana' : estado.enDias < 7 ? `el ${dias[estado.dia]}` : diaDelMes(estado.fecha)
 
 export const textoEstado = (estado) =>
   !estado

@@ -18,7 +18,7 @@ test('la carta es coherente', () => {
     for (const g of p.opciones || []) assert.ok(grupos[g], `${p.id}: no existe el grupo ${g}`)
   }
   for (const c of carta)
-    for (const p of c.platos) assert.ok(existsSync(`public/menu/${p.foto}.webp`), `falta la foto de ${p.id}`)
+    for (const p of c.platos) assert.ok(existsSync(`public/recorte/${p.foto}.webp`), `falta la foto de ${p.id}`)
 })
 
 test('precios, suplementos y oferta del martes', () => {
