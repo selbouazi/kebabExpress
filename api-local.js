@@ -11,7 +11,7 @@ export default function apiLocal() {
       mkdirSync('.dev', { recursive: true })
       if (!existsSync('.dev/clave.txt')) writeFileSync('.dev/clave.txt', `prueba-${randomBytes(6).toString('hex')}`)
       process.env.PANEL_CLAVE = readFileSync('.dev/clave.txt', 'utf8').trim()
-      process.env.PANEL_LOCAL = '.dev/ajustes.json'
+      process.env.PANEL_LOCAL = '.dev/almacen'
       servidor.middlewares.use(async (req, res, next) => {
         const ruta = /^\/api\/(ajustes|sesion)(?:\?|$)/.exec(req.url)?.[1]
         if (!ruta) return next()

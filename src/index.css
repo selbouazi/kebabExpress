@@ -158,3 +158,10 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+/* Panel en urdu: letra nastaliq, que necesita líneas altas. Fuera de las capas para ganar a las utilidades. */
+.panel :lang(ur) { font-family: "Noto Nastaliq Urdu", "Figtree", serif; font-style: normal; letter-spacing: 0; line-height: 2; }
+.panel .titulo:lang(ur) { font-size: clamp(2.1rem, 6vw, 3.75rem); line-height: 1.9; }
+.panel svg { font-family: inherit; }
+.panel { position: relative; overflow-x: clip; }
+.panel :is(h1, h2, h3) :lang(es), .panel .font-rotulo:lang(ur) { font-family: var(--font-rotulo); font-style: italic; line-height: 1.15; }

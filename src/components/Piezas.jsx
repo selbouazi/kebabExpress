@@ -5,7 +5,7 @@ import { Minus, Plus, X } from 'lucide-react'
 export function Precio({ centimos, className = '' }) {
   const [e, c] = (centimos / 100).toFixed(2).split('.')
   return (
-    <span className={`font-precio inline-flex items-end leading-none whitespace-nowrap ${className}`}>
+    <span dir="ltr" lang="es" className={`font-precio inline-flex items-end leading-none whitespace-nowrap ${className}`}>
       <span className="sr-only">{e},{c} €</span>
       <span aria-hidden="true">{e}’</span>
       <span aria-hidden="true" className="text-[.66em] leading-[1.12]">{c}€</span>
@@ -66,9 +66,9 @@ export function Ventana({ abierta, cerrar, titulo, tipo, children }) {
   )
 }
 
-export function Cerrar({ onClick, className = '' }) {
+export function Cerrar({ onClick, className = '', etiqueta = 'Cerrar' }) {
   return (
-    <button type="button" onClick={onClick} aria-label="Cerrar" className={`size-11 grid place-items-center rounded-full transition-colors ${className}`}>
+    <button type="button" onClick={onClick} aria-label={etiqueta} className={`size-11 grid place-items-center rounded-full transition-colors ${className}`}>
       <X size={22} aria-hidden="true" />
     </button>
   )
