@@ -120,6 +120,9 @@
   :checked + .interruptor { background: var(--color-verde); }
   :checked + .interruptor::after { transform: translateX(1.25rem); }
 
+  .tono-noche .interruptor { background: rgb(255 255 255 / .3); }
+  .tono-noche :checked + .interruptor { background: #4FAE5A; }
+
   /* Ventanas: hoja que sube en el móvil; ficha o panel lateral en el ordenador */
   .ventana { position: fixed; margin: 0; padding: 0; border: 0; max-width: none; max-height: none; background: var(--color-papel); color: var(--color-tinta); overflow: hidden; }
   .ventana[open] { display: flex; flex-direction: column; animation: subir .35s cubic-bezier(.2, .8, .2, 1); }

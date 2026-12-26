@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
 import { carta } from '../data/menuData'
+import Pestanas from './Pestanas'
 import Plato from './Plato'
 import Pizzas from './Pizzas'
 
@@ -7,35 +7,10 @@ const columnas = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' }
 const tonos = { burgers: 'tono-sol', pizzas: 'tono-papel' }
 
 export default function Carta() {
-  const [activa, setActiva] = useState(carta[0].id)
-  const carril = useRef(null)
-
-  useEffect(() => {
-    const o = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActiva(e.target.id)),
-      { rootMargin: '-25% 0px -70% 0px' }
-    )
-    carta.forEach((c) => o.observe(document.getElementById(c.id)))
-    return () => o.disconnect()
-  }, [])
-  useEffect(() => {
-    const r = carril.current
-    const a = r.querySelector('[aria-current="true"]')
-    r.scrollTo({ left: a.offsetLeft - (r.clientWidth - a.offsetWidth) / 2 })
-  }, [activa])
-
   return (
     <div>
       <h1 className="sr-only">La carta de Express Kebab</h1>
-      <nav aria-label="Partes de la carta" className="sticky top-16 z-20 border-t border-white/10 bg-noche text-papel">
-        <div ref={carril} className="carril caja relative flex gap-1 overflow-x-auto py-2 lg:justify-center">
-          {carta.map((c) => (
-            <a key={c.id} href={`#${c.id}`} aria-current={activa === c.id} className={`flex min-h-11 shrink-0 items-center rounded-full px-4 font-bold transition-colors lg:px-5 ${activa === c.id ? 'bg-sol text-tinta' : 'hover:text-sol'}`}>
-              {c.nombre}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <Pestanas partes={carta} nombre="Partes de la carta" />
       {carta.map((c) => {
         const n = c.platos.length
         const cols = n < 4 ? n : 4
