@@ -4,7 +4,7 @@ import { guardar, leer } from './_almacen.js'
 
 /*
   La contraseña inicial es la variable PANEL_CLAVE de Vercel. Si el dueño la cambia desde el panel, la nueva
-  se guarda cifrada (scrypt, no se puede leer) en el almacén privado y la inicial deja de valer.
+  se guarda cifrada (no se puede leer) en el almacén privado y la inicial deja de valer.
   Si se olvida: se pone otra PANEL_CLAVE en Vercel, se vuelve a publicar y manda esa otra vez.
 */
 export const MINIMO = 10
@@ -12,7 +12,15 @@ const MAXIMO = 200
 const DIAS = 30
 
 const cifrar = promisify(scrypt)
-const resumen = async (clave, sal) => (await cifrar(clave, sal, 32)).toString('hex')
+/*
+  Con PANEL_SECRETO (un texto al azar que no está en la base) se firma con él: sin el secreto, lo guardado no sirve
+  para adivinar la contraseña. Es lo que se usa en Cloudflare, que gratis solo da 10 ms de cálculo y scrypt gasta más.
+*/
+const resumen = async (clave, sal) => {
+  const secreto = process.env.PANEL_SECRETO || ''
+  if (secreto.length >= 32) return createHmac('sha256', secreto).update(`${sal}|${clave}`).digest('hex')
+  return (await cifrar(clave, sal, 32)).toString('hex')
+}
 const huella = (t) => createHash('sha256').update(t).digest()
 const iguales = (a, b) => timingSafeEqual(huella(a), huella(b))
 

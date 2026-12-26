@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "express-kebab",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "BASE", "database_name": "express-kebab-panel", "migrations_dir": "cloudflare/migrations" }],
+  "alias": { "@vercel/blob": "./cloudflare/sin-blob.js" },
+  "send_metrics": false,
+  "observability": { "enabled": true }
+  // Secretos que hay que poner en Cloudflare: PANEL_CLAVE (contraseña inicial) y PANEL_SECRETO (texto al azar)
+}

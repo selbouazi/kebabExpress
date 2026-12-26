@@ -22,3 +22,6 @@ ai-context/
 
 .opencode/
 opencode.json
+
+.wrangler/
+.dev.vars*

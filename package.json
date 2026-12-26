@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "test": "node --test \"src/**/*.test.js\" \"api/**/*.test.js\"",
     "preview": "vite preview",
-    "carta": "node carta-impresa/generar.js"
+    "carta": "node carta-impresa/generar.js",
+    "cloudflare": "vite build && wrangler deploy",
+    "clave": "node cloudflare/poner-clave.js"
   },
   "dependencies": {
     "@fontsource/anton": "^6.0.0",
@@ -28,6 +30,7 @@
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
     "qrcode": "^1.5.4",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "wrangler": "^4.177.0"
   }
 }
