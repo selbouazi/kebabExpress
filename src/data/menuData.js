@@ -132,7 +132,7 @@ export const carta = [
     nombre: 'Kebabs',
     desc: 'En pan turco o en durum, con la carne que quieras.',
     platos: [
-      { id: 'kebab-completo', nombre: 'Kebab completo', desc: 'Pan turco, lechuga, tomate, cebolla y salsa de yogur', precio: 4, foto: 'kebab-completo', menu: 'menu-kebab', opciones: ['carne', 'extrasKebab', 'quitar'], alergenos: panYogur, oferta: { dia: 2, precio: 2.99 } },
+      { id: 'kebab-completo', nombre: 'Kebab completo', desc: 'Pan turco, lechuga, tomate, cebolla y salsa de yogur', precio: 4, foto: 'kebab-completo', menu: 'menu-kebab', opciones: ['carne', 'extrasKebab', 'quitar'], alergenos: panYogur, oferta: { dia: 2, precio: 3.5 } },
       { id: 'kebab-solo-carne', nombre: 'Kebab solo carne', desc: 'Pan turco, carne y salsa de yogur', precio: 4.5, foto: 'kebab-solo-carne', opciones: ['carne', 'extrasKebab'], alergenos: panYogur },
       { id: 'durum-completo', nombre: 'Durum completo', desc: 'Lechuga, tomate, cebolla y salsa de yogur', precio: 5, foto: 'durum', menu: 'menu-durum', opciones: ['carne', 'extrasKebab', 'quitar'], alergenos: panYogur },
       { id: 'durum-solo-carne', nombre: 'Durum solo carne', desc: 'Carne y salsa de yogur', precio: 5.5, foto: 'durum-solo-carne', opciones: ['carne', 'extrasKebab'], alergenos: panYogur },

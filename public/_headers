@@ -1,0 +1,20 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/menu/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/recorte/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/panel
+  X-Robots-Tag: noindex

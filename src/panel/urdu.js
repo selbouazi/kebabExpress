@@ -105,7 +105,7 @@ export default {
   'No se ha podido guardar. Prueba otra vez.': 'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
   'Datos no válidos.': 'معلومات درست نہیں۔',
   'Vuelve a entrar en el panel.': 'پینل میں دوبارہ داخل ہوں۔',
-  'Falta poner la contraseña del panel en Vercel.': 'پینل کا پاس ورڈ ابھی Vercel میں نہیں رکھا گیا۔',
+  'Falta poner la contraseña del panel.': 'پینل کا پاس ورڈ ابھی نہیں رکھا گیا۔',
   'Esa contraseña no es.': 'یہ پاس ورڈ غلط ہے۔',
   'La contraseña actual no es esa.': 'موجودہ پاس ورڈ غلط ہے۔',
   'La nueva tiene que tener 10 caracteres o más.': 'نیا پاس ورڈ کم از کم 10 حروف کا ہونا چاہیے۔',

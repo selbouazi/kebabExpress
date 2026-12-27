@@ -6,7 +6,7 @@ export const GET = seguro(async (request) => json({ dentro: await dentro(request
 
 /** Entrar. */
 export const POST = seguro(async (request) => {
-  if (!configurado()) return json({ error: 'Falta poner la contraseña del panel en Vercel.' }, 503)
+  if (!configurado()) return json({ error: 'Falta poner la contraseña del panel.' }, 503)
   const cuerpo = await leerJson(request)
   if (!(await claveBuena(cuerpo?.clave))) {
     await frenar()

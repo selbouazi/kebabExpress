@@ -2,7 +2,7 @@ import { carta } from './src/data/menuData.js'
 import { horario, local } from './src/data/restaurantData.js'
 
 /* Dirección de la web. Si se compra un dominio propio, cambiarla solo aquí. */
-export const SITIO = 'https://kebab-express-4va9.vercel.app'
+export const SITIO = 'https://express-kebab.selbouazi.workers.dev'
 
 const semana = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 

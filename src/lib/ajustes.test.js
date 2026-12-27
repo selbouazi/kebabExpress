@@ -14,12 +14,12 @@ test('cambia precios, agotados y oferta, y se puede deshacer', () => {
   assert.deepEqual(limpiar([{ id: 'alitas', cantidad: 1 }]), [])
   assert.equal(precioBase(plato('kebab-completo'), 4), 250)
   assert.equal(precioBase(plato('kebab-completo'), 2), 400)
-  aplicarAjustes({ oferta: { activa: false, dia: 2, precio: 2.99 } })
+  aplicarAjustes({ oferta: { activa: false, dia: 2, precio: 3.5 } })
   assert.equal(plato('kebab-completo').oferta, undefined)
   aplicarAjustes({})
   assert.equal(precioBase(plato('taco'), 1), 500)
   assert.equal(plato('alitas').agotado, false)
-  assert.equal(precioBase(plato('kebab-completo'), 2), 299)
+  assert.equal(precioBase(plato('kebab-completo'), 2), 350)
 })
 
 test('no deja pasar datos malos', () => {
@@ -28,7 +28,7 @@ test('no deja pasar datos malos', () => {
     oferta: { dia: 9, precio: 1 }, horario: [{ abre: '25:00', cierra: 'x' }], cerradoHasta: 'mañana', aviso: `  a\n\nb ${'x'.repeat(300)}`,
   })
   assert.deepEqual(a.platos, {})
-  assert.deepEqual(a.oferta, { activa: true, dia: 2, precio: 2.99 })
+  assert.deepEqual(a.oferta, { activa: true, dia: 2, precio: 3.5 })
   assert.equal(a.horario.length, 7)
   assert.deepEqual(a.horario[0], { abre: '12:00', cierra: '00:00' })
   assert.equal(a.cerradoHasta, '')

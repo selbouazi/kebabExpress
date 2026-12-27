@@ -24,8 +24,8 @@ test('la carta es coherente', () => {
 test('precios, suplementos y oferta del martes', () => {
   const k = plato('kebab-completo')
   assert.equal(precioUnidad(k, { carne: 'mixto' }, LUNES), 400)
-  assert.equal(precioUnidad(k, { carne: 'mixto' }, MARTES), 299)
-  assert.equal(precioUnidad(k, { carne: 'pollo', extrasKebab: ['queso', 'doble-carne'] }, MARTES), 399)
+  assert.equal(precioUnidad(k, { carne: 'mixto' }, MARTES), 350)
+  assert.equal(precioUnidad(k, { carne: 'pollo', extrasKebab: ['queso', 'doble-carne'] }, MARTES), 450)
   assert.equal(precioUnidad(plato('menu-pizza-patatas'), { pizza: '1', bebida: 'fanta' }, LUNES), 950)
   assert.equal(precioUnidad(plato('menu-pizza-patatas'), { pizza: '8', bebida: 'fanta' }, LUNES), 1050)
   assert.equal(precioUnidad(plato('tiras-pollo'), { tamano: '10' }, LUNES), 1000)

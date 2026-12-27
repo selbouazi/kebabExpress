@@ -36,9 +36,9 @@ export default function Portada() {
       <div className="caja portada-dentro">
         <div className="relative z-10 pb-9 text-center lg:pb-14 lg:text-left">
           <h1 className="text-[2.1rem] sm:text-5xl lg:text-[4.25rem]">Kebab, tacos y pizza en Santa Oliva</h1>
-          <div className="mt-6 flex justify-center gap-3 lg:mt-8 lg:justify-start">
-            <Link to="/carta" className="boton boton-sol sm:px-9">Haz tu encargo</Link>
-            <a href={`tel:${local.telefonoEnlace}`} className="boton boton-borde">{local.telefono}</a>
+          <div className="mt-6 flex justify-center gap-3 max-[359px]:gap-2 lg:mt-8 lg:justify-start">
+            <Link to="/carta" className="boton boton-sol whitespace-nowrap max-[359px]:px-4 sm:px-9">Haz tu encargo</Link>
+            <a href={`tel:${local.telefonoEnlace}`} className="boton boton-borde whitespace-nowrap max-[359px]:px-4">{local.telefono}</a>
           </div>
         </div>
         <div className="cocinero-caja">
