@@ -3,7 +3,7 @@ import { local } from '../data/restaurantData'
 import { useCarrito } from '../lib/carrito'
 import { IconoWhatsApp } from './Piezas'
 
-const legales = [['/aviso-legal', 'Aviso legal'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/terminos', 'Condiciones']]
+export const legales = [['/aviso-legal', 'Aviso legal'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/terminos', 'Condiciones']]
 
 export default function Pie() {
   const { unidades } = useCarrito()

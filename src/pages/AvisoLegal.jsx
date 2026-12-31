@@ -1,16 +1,14 @@
 import LegalPage from '../components/LegalPage'
 import { local } from '../data/restaurantData'
 
+const puntos = [
+  ['De quién es esta web', 'De Express Kebab.'],
+  ['Dónde estamos', local.direccion],
+  ['Teléfono', <a href={`tel:${local.telefonoEnlace}`}>{local.telefono}</a>],
+  ['Precios', 'Llevan el IVA incluido. La carta, los horarios y las ofertas pueden cambiar.'],
+  ['Fotos', 'Son orientativas y están hechas o retocadas con inteligencia artificial.'],
+]
+
 export default function AvisoLegal() {
-  return (
-    <LegalPage title="Aviso legal" updated="20 de diciembre de 2026">
-      <p>Esta web es de <strong>Express Kebab</strong>.</p>
-      <ul>
-        <li>Dirección: {local.direccion}</li>
-        <li>Teléfono: <a href={`tel:${local.telefonoEnlace}`}>{local.telefono}</a></li>
-      </ul>
-      <p>Los precios llevan el IVA incluido. La carta, los horarios y las ofertas pueden cambiar.</p>
-      <p>Las fotos de los platos son orientativas y están hechas o retocadas con inteligencia artificial.</p>
-    </LegalPage>
-  )
+  return <LegalPage titulo="Aviso legal" resumen="Esta web es nuestra, del Express Kebab de Santa Oliva." fecha="20 de diciembre de 2026" puntos={puntos} />
 }

@@ -78,6 +78,11 @@
   .portada::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, transparent 38vw, rgb(13 42 24 / .55) 68vw, var(--color-noche) 97vw); }
   .portada-dentro { display: flex; flex-direction: column-reverse; padding-top: 45vw; }
   .cocinero-caja { position: relative; margin-bottom: 1.25rem; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .fachada { height: 68vw; }
+    .portada::before { background: linear-gradient(180deg, transparent 24vw, rgb(13 42 24 / .55) 46vw, var(--color-noche) 68vw); }
+    .portada-dentro { padding-top: 25vw; }
+  }
   @media (min-width: 1024px) {
     .portada { height: clamp(38rem, 61.4vw, calc(100svh - 4rem)); }
     .fachada { height: 100%; object-position: 50% 0; }
@@ -90,7 +95,50 @@
   .mantel { background: conic-gradient(var(--color-brasa) 25%, #fff 0 50%, var(--color-brasa) 0 75%, #fff 0) 0 0 / 20px 20px; }
   .cinta { height: 20px; }
 
-  .bocadillo { position: relative; border-radius: 1.5rem; background: #fff; color: var(--color-tinta); }
+  /* El toldo: ondas verdes y crema, el rótulo colgado y las lengüetas que bajan */
+  .faldon { display: block; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .3)); }
+  .faldon > span { display: block; height: 15px; background: repeating-linear-gradient(90deg, var(--color-verde) 0 30px, var(--color-papel) 0 60px); mask: radial-gradient(15px 15px at 50% 0, #000 96%, transparent) 0 0 / 30px 15px; }
+  .colgado { align-self: start; transform-origin: 50% 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); animation: colgar 1.6s ease-out; }
+  .colgado img { width: auto; max-width: none; height: 5.25rem; padding-top: .35rem; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .35)); }
+  .colgado:hover { transform: rotate(-2.5deg); }
+  .recogido, .recogido:hover { transform: scale(.72); }
+  .lenguetas { clip-path: inset(0 -1rem -2rem); }
+  .lengueta { position: relative; isolation: isolate; display: flex; align-items: center; padding-inline: 1.1rem; font-weight: 700; white-space: nowrap; transition: color .2s; }
+  .lengueta::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -.9rem; border-radius: 0 0 1.75rem 1.75rem; background: var(--color-sol); transform: translateY(-105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .lengueta:is(:hover, :focus-visible, [aria-current]) { color: var(--color-tinta); }
+  .lengueta:is(:hover, :focus-visible, [aria-current])::before { transform: none; }
+  .lengueta[aria-current]::before { inset-block-end: .25rem; }
+  .toldo { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.2, .8, .2, 1), visibility .4s; }
+  .bajado { grid-template-rows: 1fr; visibility: visible; }
+
+  /* Dónde: el local está en el centro del mapa, así que mapa y chincheta comparten punto */
+  .donde { --x: 50%; --y: 11rem; }
+  .mapa { position: absolute; z-index: -1; left: var(--x); top: var(--y); width: 2300px; max-width: none; height: auto; translate: -50% -50%; }
+  .chincheta { position: absolute; z-index: 1; left: var(--x); top: var(--y); translate: -50% -100%; padding-bottom: 1.6rem; transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); transform-origin: 50% 100%; }
+  .chincheta:hover { transform: scale(1.06); }
+  .chincheta-cartel { display: block; width: 11rem; padding: .7rem .9rem; border-radius: 1.25rem; background: var(--color-noche); box-shadow: 0 12px 24px rgb(0 0 0 / .3); }
+  .chincheta::before { content: ""; position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 2.4rem; height: 1.7rem; background: var(--color-noche); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .cartel { margin: 17rem 0 2.5rem; padding: 2rem 1.5rem; border-radius: 1.75rem; box-shadow: 0 20px 40px rgb(0 0 0 / .28); }
+  @media (min-width: 768px) {
+    .donde { --x: 76%; --y: 54%; }
+    .mapa { width: max(3000px, 175vw); }
+    .cartel { width: 26rem; margin-block: 4rem; padding: 2.25rem; }
+  }
+  @media (min-width: 1024px) {
+    .donde { --x: 70%; }
+    .chincheta-cartel { width: 15rem; }
+    .cartel { width: 31rem; margin-block: 5rem; padding: 2.5rem; }
+  }
+
+  .mensaje { position: relative; padding: 1rem 1.4rem; border-radius: 1.1rem 1.1rem 0; background: #D9FDD3; color: var(--color-tinta); line-height: 1.45; rotate: -2deg; box-shadow: 0 10px 18px rgb(0 0 0 / .25); }
+  .estrellas { display: inline-block; font-size: 2.4rem; line-height: 1; letter-spacing: .05em; color: transparent; background: linear-gradient(90deg, var(--color-sol) var(--nota), rgb(255 249 236 / .25) 0); background-clip: text; }
+
+  /* Lo legal, como el ticket del pedido */
+  .ticket { position: relative; background: #fff; color: var(--color-tinta); filter: drop-shadow(0 16px 24px rgb(0 0 0 / .3)); }
+  .ticket::after { content: ""; position: absolute; inset: calc(100% - 1px) 0 auto; height: 12px; background: conic-gradient(from 135deg at 50% 0, #fff 90deg, transparent 0) 0 0 / 24px 12px; }
+  .ticket a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  .bocadillo { position: relative; border-radius: 1.5rem; background-color: #fff; color: var(--color-tinta); }
   .bocadillo::after { content: ""; position: absolute; left: var(--pico, 2.5rem); top: calc(100% - 1px); width: 1.5rem; height: 1.1rem; background: inherit; clip-path: polygon(0 0, 100% 0, 10% 100%); }
 
   .cocinero { transform-origin: 55% 96%; animation: mecer 4.5s ease-in-out infinite; }
@@ -146,6 +194,7 @@
   .salta { animation: salta .4s; }
 }
 
+@keyframes colgar { 0% { transform: translateY(-100%); } 35% { transform: rotate(4deg); } 60% { transform: rotate(-2.5deg); } 80% { transform: rotate(1.2deg); } }
 @keyframes subir { from { transform: translateY(40%); opacity: 0; } }
 @keyframes entrar { from { transform: translateX(40%); opacity: 0; } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(10px) scale(.96); } }

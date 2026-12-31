@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Faldon } from './Piezas'
 
 /** Tira de botones pegada arriba que marca la parte de la página que se está viendo. */
 export default function Pestanas({ partes, nombre }) {
@@ -28,6 +29,7 @@ export default function Pestanas({ partes, nombre }) {
           </a>
         ))}
       </div>
+      <div className="absolute inset-x-0 top-full"><Faldon /></div>
     </nav>
   )
 }

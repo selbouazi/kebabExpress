@@ -1,33 +1,40 @@
-import { useState } from 'react'
-import { MapPin, Navigation } from 'lucide-react'
+import { Accessibility, Navigation, Phone } from 'lucide-react'
 import { local, reparto } from '../data/restaurantData'
 import { useCarrito } from '../lib/carrito'
 import { resumenHorario } from '../lib/horario'
+import { Estado } from './Cabecera'
 
+/** Las calles de verdad con los colores del local (public/mapa.svg, el local justo en el centro) y su cartel encima. */
 export default function Donde() {
   useCarrito() // se vuelve a pintar si el panel cambia el horario
-  const [mapa, setMapa] = useState(false)
+  const horas = resumenHorario()
   return (
-    <section id="donde" aria-labelledby="titulo-donde" className="scroll-mt-16 bg-sol">
-      <div className="caja py-16 lg:py-24">
-        <h2 id="titulo-donde" className="titulo">Aquí estamos</h2>
-        <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-12">
-          <address className="text-2xl font-bold not-italic leading-snug lg:text-3xl">{local.calle}<br />{local.ciudad}</address>
-          <dl className="text-xl">
-            {resumenHorario().map((h) => (
-              <div key={h.dias} className="flex flex-wrap gap-x-3">
-                <dt className="font-bold first-letter:uppercase">{h.dias}</dt><dd>{h.horas}</dd>
+    <section id="donde" aria-labelledby="titulo-donde" className="donde relative isolate scroll-mt-16 overflow-hidden bg-arena">
+      <img src="/mapa.svg" alt="" width="3600" height="1400" loading="lazy" className="mapa" />
+      <a href={local.comoLlegar} target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Express Kebab, se abre en Google Maps" className="chincheta">
+        <span className="chincheta-cartel"><img src="/rotulo.svg" alt="" width="1600" height="693" /></span>
+      </a>
+      <div className="caja pointer-events-none relative">
+        <div className="cartel tono-noche pointer-events-auto">
+          <h2 id="titulo-donde" className="titulo">Aquí estamos</h2>
+          <address className="mt-4 text-xl font-bold not-italic leading-snug lg:text-2xl">{local.calle}<br />{local.ciudad}</address>
+          <dl className="mt-6 border-y-2 border-dashed border-papel/25 py-5">
+            {horas.map((h) => (
+              <div key={h.dias} className={horas.length > 1 ? 'flex justify-between gap-4 text-lg' : ''}>
+                <dt className="text-lg font-bold first-letter:uppercase">{h.dias}</dt>
+                <dd className={horas.length > 1 ? 'tabular-nums' : 'font-precio mt-1 text-[2.6rem] leading-none text-sol sm:text-6xl'}>{h.horas}</dd>
               </div>
             ))}
+            <div className="mt-3"><dt className="sr-only">Ahora</dt><dd><Estado /></dd></div>
           </dl>
-          <p className="text-lg">{reparto ? 'Recoge tu pedido o te lo llevamos.' : 'Pedidos para recoger en el local. Entrada accesible en silla de ruedas.'}</p>
+          <p className="mt-5 flex items-start gap-3 leading-snug"><Accessibility size={22} aria-hidden="true" className="shrink-0 text-sol" /> {reparto ? 'Recoge tu pedido o te lo llevamos.' : 'Pedidos para recoger en el local.'} Entrada accesible en silla de ruedas.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={local.comoLlegar} target="_blank" rel="noopener noreferrer" className="boton boton-sol"><Navigation size={19} aria-hidden="true" /> Cómo llegar</a>
+            <a href={`tel:${local.telefonoEnlace}`} className="boton boton-borde"><Phone size={19} aria-hidden="true" /> {local.telefono}</a>
+          </div>
         </div>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a href={local.comoLlegar} target="_blank" rel="noopener noreferrer" className="boton bg-tinta text-white hover:bg-hoja"><Navigation size={19} aria-hidden="true" /> Cómo llegar</a>
-          <button type="button" onClick={() => setMapa(!mapa)} aria-expanded={mapa} className="boton boton-borde hover:!bg-white"><MapPin size={19} aria-hidden="true" /> {mapa ? 'Quitar el mapa' : 'Ver el mapa'}</button>
-        </div>
-        {mapa && <iframe title="Mapa de Express Kebab" src={local.mapa} className="cambia mt-8 h-96 w-full rounded-[2rem] border-0" />}
       </div>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="absolute bottom-1 right-3 rounded bg-papel/80 px-1.5 text-xs font-semibold hover:underline">Mapa © OpenStreetMap</a>
     </section>
   )
 }

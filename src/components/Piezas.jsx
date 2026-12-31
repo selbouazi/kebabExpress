@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Minus, Plus, X } from 'lucide-react'
 
+/** Las ondas que cuelgan del toldo. */
+export const Faldon = () => <span className="faldon" aria-hidden="true"><span /></span>
+
 /** Precio como en el folleto: 8'00€, los euros grandes y los céntimos pequeños. */
 export function Precio({ centimos, className = '' }) {
   const [e, c] = (centimos / 100).toFixed(2).split('.')

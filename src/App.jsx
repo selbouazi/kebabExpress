@@ -27,7 +27,7 @@ function Tienda() {
     <>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-sol focus:p-3 focus:font-bold">Ir al contenido</a>
       <Cabecera />
-      <main id="contenido"><Outlet /></main>
+      <main id="contenido"><Suspense fallback={<div className="min-h-screen" />}><Outlet /></Suspense></main>
       <Pie />
       <BarraPedido />
       <Pedido />
@@ -57,12 +57,12 @@ export default function App() {
             <Route element={<Tienda />}>
               <Route path="/" element={<Inicio />} />
               <Route path="/carta" element={<Carta />} />
+              <Route path="/aviso-legal" element={<AvisoLegal />} />
+              <Route path="/privacidad" element={<Privacidad />} />
+              <Route path="/cookies" element={<Cookies />} />
+              <Route path="/terminos" element={<Terminos />} />
             </Route>
             <Route path="/panel" element={<Panel />} />
-            <Route path="/aviso-legal" element={<AvisoLegal />} />
-            <Route path="/privacidad" element={<Privacidad />} />
-            <Route path="/cookies" element={<Cookies />} />
-            <Route path="/terminos" element={<Terminos />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
