@@ -14,11 +14,10 @@ function Vacio({ cerrar }) {
   const { ultimo, repetir } = useCarrito()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 p-8 text-center">
-      <img src="/chef.svg" alt="" width="1234" height="1341" className="w-52" />
-      <p className="text-lg">Aún no me has pedido nada. ¿Qué te pongo?</p>
-      <Link to="/carta" onClick={cerrar} className="boton boton-rojo">Ver la carta</Link>
+      <p className="text-lg">Todavía no has elegido nada.</p>
+      <Link to="/carta" onClick={cerrar} className="boton boton-sol">Ver la carta</Link>
       {ultimo.length > 0 && (
-        <div className="mt-4 w-full rounded-2xl bg-arena p-5 text-left">
+        <div className="mt-4 w-full rounded-xl bg-hoja p-5 text-left">
           <p className="font-bold">Tu último pedido</p>
           <p className="mt-1">{ultimo.map((l) => `${l.cantidad} x ${plato(l.id).nombre}`).join(', ')}</p>
           <button type="button" onClick={repetir} className="boton boton-sol mt-4 w-full">Repetirlo</button>
@@ -40,16 +39,15 @@ function Enviado({ texto, enlace, terminar }) {
   }
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto p-6 text-center">
-      <img src="/chef.svg" alt="" width="1234" height="1341" className="w-44" />
       <div>
         <h3 className="text-2xl">Falta que le des a enviar</h3>
         <p className="mt-2">
           Te hemos abierto WhatsApp con el pedido escrito. Envíalo y espera a que te lo confirmemos.
         </p>
       </div>
-      <button type="button" onClick={terminar} className="boton boton-rojo w-full">Ya lo he enviado</button>
+      <button type="button" onClick={terminar} className="boton boton-sol w-full">Ya lo he enviado</button>
       <div className="grid w-full gap-2 text-left">
-        <p className="text-center text-sm text-tinta/75">¿No se te ha abierto?</p>
+        <p className="text-center text-sm text-papel/75">¿No se te ha abierto?</p>
         <a href={enlace} target="_blank" rel="noopener noreferrer" className="boton boton-borde w-full">
           <IconoWhatsApp /> Abrir WhatsApp otra vez
         </a>
@@ -73,18 +71,18 @@ function Linea({ linea, indice }) {
       {p.foto ? (
         <Comida foto={p.foto} sizes="80px" className="size-20 shrink-0" />
       ) : (
-        <span className="size-20 shrink-0 rounded-2xl bg-hoja" aria-hidden="true" />
+        <span className="size-20 shrink-0 rounded-xl bg-hoja" aria-hidden="true" />
       )}
       <div className="min-w-0 flex-1">
         <div className="flex justify-between gap-3">
           <p className="font-bold leading-tight">{p.nombre}</p>
           <p className="shrink-0 font-bold tabular-nums">{euros(precioUnidad(p, linea.sel, estado?.dia) * linea.cantidad)}</p>
         </div>
-        {texto && <p className="mt-0.5 text-sm leading-snug text-tinta/80 wrap-anywhere">{texto}</p>}
+        {texto && <p className="mt-0.5 text-sm leading-snug text-papel/80 wrap-anywhere">{texto}</p>}
         <div className="mt-2 flex items-center justify-between gap-2">
           <Cantidad valor={linea.cantidad} min={0} cambiar={(n) => cambiarCantidad(indice, n)} que={p.nombre} />
           {p.foto && (
-            <button type="button" onClick={() => setFicha({ id: linea.id, indice })} className="min-h-11 px-2 font-semibold underline underline-offset-4 hover:text-brasa">
+            <button type="button" onClick={() => setFicha({ id: linea.id, indice })} className="min-h-11 px-2 font-semibold underline underline-offset-4 hover:text-sol">
               Cambiar
             </button>
           )}
@@ -100,7 +98,7 @@ function Sugerencias() {
   const lista = sugerencias.map(plato).filter((p) => p && !p.agotado && !hay.has(p.id)).slice(0, 3)
   if (!lista.length) return null
   return (
-    <div className="border-t-2 border-tinta/10 py-5">
+    <div className="border-t-2 border-papel/10 py-5">
       <p className="text-lg font-bold">¿Algo más?</p>
       <ul className="mt-3 grid gap-2">
         {lista.map((p) => (
@@ -108,7 +106,7 @@ function Sugerencias() {
             <button
               type="button"
               onClick={() => (necesitaElegir(p) ? setFicha({ id: p.id }) : anadir({ id: p.id, sel: {}, nota: '', cantidad: 1 }))}
-              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl bg-arena px-4 text-left font-semibold transition-colors hover:bg-sol"
+              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-hoja px-4 text-left font-semibold transition-colors hover:bg-white/15"
             >
               {p.nombre}
               <span className="tabular-nums">+{euros(precioBase(p, estado?.dia))}</span>
@@ -152,7 +150,7 @@ function Formulario({ enviado }) {
 
   return (
     <>
-      <div className="grid gap-4 border-t-2 border-tinta/10 py-5">
+      <div className="grid gap-4 border-t-2 border-papel/10 py-5">
         {reparto && (
           <fieldset>
             <legend className="font-bold">¿Cómo lo quieres?</legend>
@@ -170,13 +168,13 @@ function Formulario({ enviado }) {
           <div>
             <label htmlFor="direccion" className="font-bold">Dirección</label>
             <input id="direccion" ref={campoDireccion} value={direccion} onChange={(e) => { setDireccion(e.target.value); setError(null) }} autoComplete="street-address" aria-invalid={error === 'direccion'} className="campo mt-1.5" />
-            {error === 'direccion' && <p role="alert" className="mt-1.5 font-semibold text-brasa">Escribe la dirección.</p>}
+            {error === 'direccion' && <p role="alert" className="mt-1.5 font-semibold text-sol">Escribe la dirección.</p>}
           </div>
         )}
         <div>
           <label htmlFor="nombre" className="font-bold">A nombre de</label>
           <input id="nombre" ref={campoNombre} value={nombre} onChange={(e) => { setNombre(e.target.value); setError(null) }} maxLength={40} autoComplete="given-name" aria-invalid={error === 'nombre'} aria-describedby={error === 'nombre' ? 'error-nombre' : undefined} className="campo mt-1.5" />
-          {error === 'nombre' && <p id="error-nombre" role="alert" className="mt-1.5 font-semibold text-brasa">Dinos un nombre para el pedido.</p>}
+          {error === 'nombre' && <p id="error-nombre" role="alert" className="mt-1.5 font-semibold text-sol">Dinos un nombre para el pedido.</p>}
         </div>
         <div>
           <label htmlFor="hora" className="font-bold">{entrega === 'recoger' ? '¿Cuándo lo recoges?' : '¿Para cuándo?'}</label>
@@ -197,10 +195,10 @@ function Formulario({ enviado }) {
         <p className="flex items-baseline justify-between text-lg font-bold">
           Total <span className="text-2xl tabular-nums">{euros(total)}</span>
         </p>
-        <a href={enlace} target="_blank" rel="noopener noreferrer" onClick={mandar} className="boton boton-rojo w-full text-lg">
+        <a href={enlace} target="_blank" rel="noopener noreferrer" onClick={mandar} className="boton boton-sol w-full text-lg">
           <IconoWhatsApp size={22} /> Pedir por WhatsApp
         </a>
-        <p className="text-center text-sm text-tinta/80">
+        <p className="text-center text-sm text-papel/80">
           {entrega === 'recoger' ? `Pagas al recogerlo en ${local.calle}.` : 'Pagas al recibirlo.'}
         </p>
         {plataformas.filter((x) => x.url).map((x) => (
@@ -224,10 +222,9 @@ export default function Pedido() {
   }
   return (
     <Ventana abierta={abierto} cerrar={cerrar} titulo="Tu pedido" tipo="ventana-pedido">
-      <div className="mantel cinta shrink-0" aria-hidden="true" />
-      <div className="flex items-center justify-between border-b-2 border-tinta/10 py-2.5 pl-5 pr-3">
+      <div className="flex items-center justify-between border-b-2 border-papel/10 py-2.5 pl-5 pr-3">
         <h2 className="text-2xl">Tu pedido</h2>
-        <Cerrar onClick={cerrar} className="hover:bg-arena" />
+        <Cerrar onClick={cerrar} className="hover:bg-white/15" />
       </div>
       {lineas.length === 0 ? (
         <Vacio cerrar={cerrar} />
@@ -235,7 +232,7 @@ export default function Pedido() {
         <Enviado {...envio} terminar={acabar} />
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
-          <ul className="divide-y-2 divide-tinta/10" aria-label={`${unidades} en el pedido`}>
+          <ul className="divide-y-2 divide-papel/10" aria-label={`${unidades} en el pedido`}>
             {lineas.map((l, i) => <Linea key={`${l.id}-${i}`} linea={l} indice={i} />)}
           </ul>
           <Sugerencias />

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Outlet, Routes, Route } from 'react-router-dom'
 import { ProveedorCarrito } from './lib/carrito'
-import Cabecera, { BarraPedido } from './components/Cabecera'
+import Cabecera from './components/Cabecera'
 import Portada from './components/Portada'
 import Ofertas from './components/Ofertas'
 import AsiSePide from './components/AsiSePide'
@@ -29,7 +29,6 @@ function Tienda() {
       <Cabecera />
       <main id="contenido"><Suspense fallback={<div className="min-h-screen" />}><Outlet /></Suspense></main>
       <Pie />
-      <BarraPedido />
       <Pedido />
       <FichaPlato />
     </>

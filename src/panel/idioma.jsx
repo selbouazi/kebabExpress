@@ -53,7 +53,7 @@ export function Banderas({ conNombre }) {
   return (
     <div role="group" aria-label={tr('Idioma')} className={`flex items-center ${conNombre ? 'justify-center gap-3' : 'gap-1'}`}>
       {idiomas.map(([id, nombre, Bandera]) => (
-        <button key={id} type="button" lang={id} aria-pressed={idioma === id} aria-label={nombre} onClick={() => cambiar(id)} className={conNombre ? `flex min-h-12 items-center gap-2.5 rounded-full border-2 py-1 pe-4 ps-1.5 font-bold ${idioma === id ? 'border-hoja bg-hoja text-white' : 'border-tinta/25 bg-white hover:border-tinta'}` : 'grid size-11 place-items-center rounded-full'}>
+        <button key={id} type="button" lang={id} aria-pressed={idioma === id} aria-label={nombre} onClick={() => cambiar(id)} className={conNombre ? `flex min-h-12 items-center gap-2.5 rounded-full border-2 py-1 pe-4 ps-1.5 font-bold ${idioma === id ? 'border-sol bg-bosque' : 'border-papel/25 hover:border-papel'}` : 'grid size-11 place-items-center rounded-full'}>
           <span className={`block size-8 shrink-0 overflow-hidden rounded-full transition ${conNombre ? '' : idioma === id ? 'ring-3 ring-sol' : 'opacity-60 hover:opacity-100'}`}><Bandera /></span>
           {conNombre && nombre}
         </button>

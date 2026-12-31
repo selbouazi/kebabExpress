@@ -53,7 +53,7 @@ export default function seo() {
         const meta = (k, v, a = 'property') => ({ tag: 'meta', attrs: { [a]: k, content: v }, injectTo: 'head' })
         const titulo = html.match(/<title>(.*?)<\/title>/)[1]
         const desc = html.match(/name="description" content="(.*?)"/)[1]
-        const letras = Object.keys(bundle ?? {}).filter((f) => /(bevan|anton|figtree-latin-500).*woff2$/.test(f))
+        const letras = Object.keys(bundle ?? {}).filter((f) => /(anton|figtree-latin-500).*woff2$/.test(f))
         return [
           ...letras.map((f) => ({
             tag: 'link',

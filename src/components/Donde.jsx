@@ -9,13 +9,13 @@ export default function Donde() {
   useCarrito() // se vuelve a pintar si el panel cambia el horario
   const horas = resumenHorario()
   return (
-    <section id="donde" aria-labelledby="titulo-donde" className="donde relative isolate scroll-mt-16 overflow-hidden bg-arena">
+    <section id="donde" aria-labelledby="titulo-donde" className="donde relative isolate overflow-hidden bg-hoja">
       <img src="/mapa.svg" alt="" width="3600" height="1400" loading="lazy" className="mapa" />
       <a href={local.comoLlegar} target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Express Kebab, se abre en Google Maps" className="chincheta">
         <span className="chincheta-cartel"><img src="/rotulo.svg" alt="" width="1600" height="693" /></span>
       </a>
       <div className="caja pointer-events-none relative">
-        <div className="cartel tono-noche pointer-events-auto">
+        <div className="cartel pointer-events-auto">
           <h2 id="titulo-donde" className="titulo">Aquí estamos</h2>
           <address className="mt-4 text-xl font-bold not-italic leading-snug lg:text-2xl">{local.calle}<br />{local.ciudad}</address>
           <dl className="mt-6 border-y-2 border-dashed border-papel/25 py-5">
@@ -34,7 +34,7 @@ export default function Donde() {
           </div>
         </div>
       </div>
-      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="absolute bottom-1 right-3 rounded bg-papel/80 px-1.5 text-xs font-semibold hover:underline">Mapa © OpenStreetMap</a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="absolute bottom-1 right-3 rounded bg-bosque/85 px-1.5 text-xs font-semibold hover:underline">Mapa © OpenStreetMap</a>
     </section>
   )
 }

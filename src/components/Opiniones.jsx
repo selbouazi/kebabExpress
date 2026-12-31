@@ -1,25 +1,33 @@
 import { resenas, valoracion } from '../data/reviewsData'
 import { local } from '../data/restaurantData'
+import { Comida } from './Piezas'
 
-/** Lo que dicen los clientes, en bocadillos como los del cocinero. */
+const kebab = { foto: 'kebab-completo', sizes: '130px', className: 'aspect-[655/420] w-full' }
+
+/** La nota de Google, contada en kebabs en vez de estrellas, y lo que dicen los clientes. */
 export default function Opiniones() {
-  const [e, d] = String(valoracion.media).split('.')
+  const nota = String(valoracion.media).replace('.', ',')
   return (
-    <section id="opiniones" aria-labelledby="titulo-opiniones" className="tono-noche scroll-mt-16">
-      <div className="caja grid gap-12 py-16 md:grid-cols-[15rem_1fr] md:items-center lg:grid-cols-[19rem_1fr] lg:gap-20 lg:py-24">
-        <div className="text-center md:text-left">
-          <h2 id="titulo-opiniones" className="text-5xl lg:text-6xl">Lo dicen ellos</h2>
-          <a href={local.googleMaps} target="_blank" rel="noopener noreferrer" className="group mt-6 inline-block">
-            <span className="font-precio block text-[8rem] leading-none text-sol lg:text-[10rem]"><span className="sr-only">{e},{d} sobre 5</span><span aria-hidden="true">{e}’{d}</span></span>
-            <span className="estrellas" style={{ '--nota': `${valoracion.media * 20}%` }} aria-hidden="true">★★★★★</span>
-            <span className="mt-1 block text-lg font-bold underline underline-offset-4 group-hover:no-underline">{valoracion.total} reseñas en Google</span>
-          </a>
+    <section id="opiniones" aria-labelledby="titulo-opiniones">
+      <div className="caja py-10 lg:py-16">
+        <h2 id="titulo-opiniones" className="titulo">{nota} kebabs de 5</h2>
+        <a href={local.googleMaps} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-lg font-bold underline decoration-sol decoration-2 underline-offset-4 hover:text-sol lg:text-xl">Es nuestra nota en Google, con {valoracion.total} reseñas</a>
+        <div className="mt-4 flex max-w-3xl gap-1.5 sm:gap-4" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => {
+            const falta = 100 - Math.min(1, Math.max(0, valoracion.media - i)) * 100
+            return (
+              <div key={i} className="relative flex-1">
+                <div className="opacity-25 grayscale"><Comida {...kebab} /></div>
+                <div className="absolute inset-0" style={{ clipPath: `inset(0 ${falta}% 0 0)` }}><Comida {...kebab} /></div>
+              </div>
+            )
+          })}
         </div>
-        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2">
-          {resenas.map((r, i) => (
-            <figure key={r.nombre} className={i ? '' : 'sm:col-span-2'}>
-              <blockquote className={`bocadillo px-6 py-5 lg:px-8 lg:py-7 ${i ? '!bg-(--panel) text-lg !text-papel' : 'font-rotulo text-[1.45rem] italic leading-snug lg:text-[2rem]'}`}>{r.texto}</blockquote>
-              <figcaption className="ml-20 mt-3 font-bold">{r.nombre}</figcaption>
+        <div className="mt-10 grid gap-8 md:grid-cols-3 lg:mt-14 lg:gap-12">
+          {resenas.map((r) => (
+            <figure key={r.nombre} className="border-t-2 border-sol pt-5">
+              <blockquote className="text-lg lg:text-xl">{r.texto}</blockquote>
+              <figcaption className="mt-3 font-bold text-sol">{r.nombre}</figcaption>
             </figure>
           ))}
         </div>
